@@ -1,26 +1,34 @@
-# Dusk Duel 🥷
+# Dusk Duel 🗡️
 
-A shadow-silhouette fighting game built with plain **HTML5 Canvas + JavaScript** — no libraries, no image files. Everything (fighters, animation, background, sound) is drawn or synthesised in code.
+A hero-vs-villain fighting game built with plain **HTML5 Canvas + JavaScript** — no libraries. Fighters are animated in code; the character art in `assets/` is used for the title screen, VS screen and HUD portraits.
 
-## How to play
-Open `index.html` in any browser (desktop or mobile).
+## Characters
+- **Veer — The Rune Blade (hero, you).** Torn white kurta, black sash, glowing red rune sword.
+  Smash power: **Blazing Rune Strike** — leaps into the air and slams the sword down, sending a fire shockwave and cracking the ground.
+- **Kaal — Lord of Shadows (villain, final boss).** Black gold-trimmed coat, armoured gauntlets, purple shadow flames.
+  Smash power: **Shadow Eruption** — a line of shadow-flame pillars bursts out of the ground toward you.
+- Stages 1–2: Kaal's shadow warriors.
 
+## Coin Power
+Gold coins fall into the arena (and heavy hits knock coins loose). Each coin fills ¼ of **COIN POWER**. With 4 coins, press **I** to unleash your SMASH. The enemy collects coins too — grab them first!
+
+## Controls
 | Action | Keys | Mobile |
 |---|---|---|
 | Move | `A` / `D` or ← → | ◀ ▶ |
 | Jump | `W` / ↑ / Space | ▲ |
-| Block | `S` / ↓ | 🛡 |
-| Punch (press 3× = jab → cross → uppercut combo) | `J` | PUNCH |
+| Block | `S` / ↓ | BLOCK |
+| Sword (press 3× = combo) | `J` | SWORD |
 | Kick | `K` | KICK |
-| Special (shadow orb, needs full energy) | `L` | SPL |
+| Special (energy full) | `L` | SPL |
+| **Smash power** (4 coins) | `I` | SMASH |
 | Pause | `P` / Esc | — |
 
-Jump + Punch/Kick does an air attack. Defeat 3 opponents (Dusk Ronin → Iron Monk → Void Lord), best of 3 rounds each.
+Open `index.html` in a browser to play (keep the `assets/` folder next to it).
 
 ## How it works (learning notes)
-- **Skeletal animation** – every fighter is a stick skeleton (hip → knees → feet, torso → arms → head). Each pose is just a set of joint angles in `POSES`; animation = blending between poses every frame (`lerpPose`).
-- **Game loop** – `requestAnimationFrame` → `update(dt)` → `render()`.
-- **Hit detection** – the attacking hand/foot is tested as a circle against the defender's box built from their joints.
-- **Game feel** – hit-stop (tiny freeze on impact), screen shake, sparks, slow-motion K.O.
-- **AI** – reacts to your attacks (blocks / jumps over orbs) and gets smarter each stage (`skill`, `aggr` in `OPPONENTS`).
-- **Sound** – generated with the Web Audio API (noise + oscillators).
+- **Skeletal animation** – each fighter is a skeleton; poses in `POSES` are joint angles, blended every frame (`lerpPose`).
+- **Costumed drawing** – `drawHero()` / `drawVillain()` paint clothes on the skeleton: kurta and coat are polygons built from the torso direction (`bodyFrame`), limbs are outlined strokes.
+- **Sword** – continues along the forearm direction; its tip is the hit point for sword attacks.
+- **Smash** – a small state machine (`startSmash` → `updateSmash`) plus a cinematic: slow-motion for the opponent, camera zoom (`applyCam`), screen darkening and flash.
+- **Coins** – simple physics (gravity + bounce) and pickup by distance (`updateCoins`).
